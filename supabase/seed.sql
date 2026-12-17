@@ -1,0 +1,31 @@
+-- ============================================================================
+-- ProofTrail AI - Optional Sample Seed Script
+-- Replace 'YOUR_USER_UUID' with your auth.users.id after signing up,
+-- OR use the "Load Sample Case (Headphones ₹2,499)" button in Settings/Dashboard.
+-- ============================================================================
+
+-- Example usage after replacing YOUR_USER_UUID:
+-- do $$
+-- declare
+--   v_user_id uuid := 'YOUR_USER_UUID';
+--   v_case_id uuid;
+-- begin
+--   insert into public.cases (user_id, product_name, amount, purchase_date, seller, problem, status, delivery_date, damage_reported_date, seller_response, requested_resolution)
+--   values (
+--     v_user_id,
+--     'boAt Rockerz 550 Wireless Headphones',
+--     2499.00,
+--     '2026-11-28',
+--     'Flipkart / Appario Retail',
+--     'Received package with broken left earcup hinge and non-functional right audio driver. Outer box seal was intact, indicating manufacturing/transit defect.',
+--     'awaiting_response',
+--     '2026-12-02',
+--     '2026-12-03',
+--     'Seller support initially closed the return ticket citing 7-day open-box policy despite photographic proof submitted within 24 hours.',
+--     'Full refund of ₹2,499 or brand-new sealed replacement within 7 business days.'
+--   )
+--   returning id into v_case_id;
+--
+--   insert into public.followups (case_id, date, channel, status, notes)
+--   values (v_case_id, current_date + 2, 'Consumer Helpline', 'Pending', 'File NCH grievance on 1915 portal if seller grievance officer fails to respond.');
+-- end $$;
